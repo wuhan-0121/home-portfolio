@@ -8,8 +8,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <title>無風亦無寒</title>
-    <script type="module" crossorigin src="/home-portfolio/assets/main-DiTr8KZd.js"></script>
-    <link rel="stylesheet" crossorigin href="/home-portfolio/assets/main-LMiIo9LZ.css">
+    <script type="module" crossorigin src="/home-portfolio/assets/main-2g5e9EZJ.js"></script>
+    <link rel="stylesheet" crossorigin href="/home-portfolio/assets/main-CHcCEXU_.css">
   </head>
   <body>
     <nav>
@@ -76,18 +76,35 @@
   </div>
 </nav>
     <div class="entrustment-container">
-      <!-- 電腦版點圖片開大圖（燈箱），手機版不作用：邏輯在 main.js 的 .price-images 區塊 -->
-      <div class="price-images">
-        <button class="price-image-btn" type="button" aria-label="放大查看委託流程圖">
-          <img src="/home-portfolio/流程圖_00000.png" alt="委託流程圖" />
-        </button>
-        <button class="price-image-btn" type="button" aria-label="放大查看價目表">
-          <img src="/home-portfolio/新價目表_00000.png" alt="價目表" />
-        </button>
-        <button class="price-image-btn" type="button" aria-label="放大查看價目表 2">
-          <img src="/home-portfolio/新價目表 2_00000.png" alt="價目表 2" />
-        </button>
-      </div>
+      <!-- 委託流程與價目：跟下面估價小工具同一套風格（標題＋淡紫底線、編號小標、菱形）
+           電腦版三張並排，點圖片開大圖（燈箱）；手機版一次一張左右滑，下面菱形頁碼點（main.js 的 .price-images 區塊） -->
+      <section class="price-section" aria-labelledby="price-section-title">
+        <h2 class="price-section-title" id="price-section-title">委託流程與價目</h2>
+        <div class="price-images">
+          <figure class="price-image">
+            <button class="price-image-btn" type="button" aria-label="放大查看委託流程圖">
+              <img src="/home-portfolio/流程圖_00000.png" alt="委託流程圖" />
+              <span class="price-zoom-hint" aria-hidden="true">點擊放大</span>
+            </button>
+            <figcaption><span class="price-image-no">01</span>委託流程</figcaption>
+          </figure>
+          <figure class="price-image">
+            <button class="price-image-btn" type="button" aria-label="放大查看價目表">
+              <img src="/home-portfolio/新價目表_00000.png" alt="價目表" />
+              <span class="price-zoom-hint" aria-hidden="true">點擊放大</span>
+            </button>
+            <figcaption><span class="price-image-no">02</span>PV 委託價目表</figcaption>
+          </figure>
+          <figure class="price-image">
+            <button class="price-image-btn" type="button" aria-label="放大查看價目表 2">
+              <img src="/home-portfolio/新價目表 2_00000.png" alt="價目表 2" />
+              <span class="price-zoom-hint" aria-hidden="true">點擊放大</span>
+            </button>
+            <figcaption><span class="price-image-no">03</span>其他委託價目表</figcaption>
+          </figure>
+        </div>
+        <div class="price-dots" aria-label="切換圖片"></div>
+      </section>
       <dialog class="lightbox" aria-label="大圖檢視">
         <img class="lightbox-img" src="" alt="" />
         <button class="lightbox-close" type="button" aria-label="關閉">
@@ -103,9 +120,11 @@
       <!-- 估價小工具：計算邏輯在 main.js 的 .estimator 區塊 -->
       <form class="estimator" id="estimator">
         <h2 class="estimator-title">估價小工具</h2>
-        <label class="estimator-field">
-          <span class="estimator-label">委託項目</span>
-          <select name="item">
+        <!-- 委託項目：main.js 會把原生 select 藏起來，換成自製的下拉選單（選單樣式才改得了）；
+             選項還是寫在 select 裡，計價也是讀 select 的值 -->
+        <div class="estimator-field">
+          <span class="estimator-label" id="estimator-item-label">委託項目</span>
+          <select name="item" aria-labelledby="estimator-item-label">
             <option value="one-image">PV｜一圖流（簡易特效）</option>
             <option value="lyrics">PV｜歌詞排版</option>
             <option value="pv">PV｜非一圖流（不含3D特效）</option>
@@ -113,7 +132,7 @@
             <option value="loop">插圖動態｜10秒內循環動態影片</option>
             <option value="camera">插圖動態｜含明顯運鏡10秒內循環影片</option>
           </select>
-        </label>
+        </div>
         <div class="estimator-field estimator-duration" hidden>
           <span class="estimator-label">影片長度</span>
           <div class="estimator-time">
@@ -129,7 +148,7 @@
           <span class="estimator-label">預估金額</span>
           <output class="estimator-total" name="total">—</output>
         </div>
-        <p class="qa-remark estimator-remark">※ 僅供參考，實際金額以報價為準。</p>
+        <p class="estimator-remark">※ 僅供參考，實際金額以報價為準。</p>
       </form>
     </div>
     <div class="footer">

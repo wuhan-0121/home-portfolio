@@ -8,8 +8,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <title>無風亦無寒</title>
-    <script type="module" crossorigin src="/home-portfolio/assets/main-DiTr8KZd.js"></script>
-    <link rel="stylesheet" crossorigin href="/home-portfolio/assets/main-LMiIo9LZ.css">
+    <script type="module" crossorigin src="/home-portfolio/assets/main-2g5e9EZJ.js"></script>
+    <link rel="stylesheet" crossorigin href="/home-portfolio/assets/main-CHcCEXU_.css">
   </head>
   <body>
     <nav>
@@ -76,234 +76,169 @@
   </div>
 </nav>
     <div class="entrustment-container">
-      <div class="qa-list">
-        <div class="qa-item">
-          <button type="button" class="qa-question" aria-expanded="false">
-            <span class="qa-title">PV委託</span>
-            
-<span class="qa-arrow">
-  <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M20 25.6669L10 15.6669L11.9721 13.6948L20 21.7223L28.0279 13.6948L30 15.6669L20 25.6669Z" fill="currentColor"/>
-  </svg>
-</span>
-          </button>
-          <div class="qa-answer">
-            <div class="qa-answer-inner">
-              <ul class="qa-points">
-                <li>
-                  <p class="qa-point-title">曲繪（必備，至少一張）</p>
-                  <ul class="qa-notes">
-                    <li>可以是png、jpg、psd檔</li>
-                    <li>圖檔大小需大於1920x1080px</li>
+      <!-- ===== 委託細項手帳 =====
+           一個分類 = 一頁（.journal-entry），分類變成左邊的索引標籤；手機版用頁首的「全部細項」按鈕、菱形頁碼點、翻頁或左右滑動換頁。
+           新增／修改分類：改下面 .journal-body 裡的 <section>，data-title 就是分類名稱，標籤和目錄 main.js 會自動產生 -->
+      <div class="journal-wrap">
+        <div class="journal" data-journal>
+          <!-- 索引標籤（目錄）：main.js 依分類產生，點了就翻到那頁（可用方向鍵切換）
+               桌機固定在左邊；手機平常收起來，點頁首的分類名稱才展開 -->
+          <div class="journal-tabs" id="journal-tabs" role="tablist" aria-label="委託細項分類"></div>
+
+          <div class="journal-book">
+            <div class="journal-page" role="tabpanel" tabindex="0">
+              <div class="journal-head">
+                <h3 class="journal-title"></h3>
+                <!-- 頁碼：桌機顯示 -->
+                <span class="journal-no"></span>
+                <!-- 「全部細項」按鈕：手機顯示，點了展開全部分類（文字直接改這裡） -->
+                <button type="button" class="journal-toc-btn" data-journal-toc aria-expanded="false" aria-controls="journal-tabs">
+                  全部細項
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <!-- 菱形頁碼點：手機顯示，看得出共幾頁、在第幾頁，點了直接跳頁（main.js 產生） -->
+                <div class="journal-dots" aria-label="頁碼"></div>
+              </div>
+              <!-- 內頁：每個分類一個 section，一次只顯示一個（main.js 切換 hidden），內容超過才捲動 -->
+              <div class="journal-body">
+                <section class="journal-entry" data-title="PV委託" hidden>
+                  <ul class="journal-points">
+                    <li>
+                      <p class="journal-point-title">曲繪（必備，至少一張）</p>
+                      <ul class="journal-notes">
+                        <li>可以是png、jpg、psd檔</li>
+                        <li>圖檔大小需大於1920x1080px</li>
+                      </ul>
+                    </li>
+                    <li>
+                      <p class="journal-point-title">音檔（必備）</p>
+                      <ul class="journal-notes">
+                        <li>音樂使用授權及版權問題由委託方自行確認</li>
+                      </ul>
+                    </li>
+                    <li>
+                      <p class="journal-point-title">素材（選擇性提供）</p>
+                      <ul class="journal-notes">
+                        <li>提供的素材需自行確認使用權利</li>
+                      </ul>
+                    </li>
+                    <li>
+                      <p class="journal-point-title">參考風格（選擇性提供）</p>
+                      <ul class="journal-notes">
+                        <li>做不了的部分會在這個階段提出</li>
+                      </ul>
+                    </li>
                   </ul>
-                </li>
-                <li>
-                  <p class="qa-point-title">音檔（必備）</p>
-                  <ul class="qa-notes">
-                    <li>音樂使用授權及版權問題由委託方自行確認</li>
+                </section>
+                <section class="journal-entry" data-title="影視剪輯委託" hidden>
+                  <ul class="journal-points">
+                    <li>
+                      <p class="journal-point-title">片源檔案（必備，或確認我方已有該片源）</p>
+                      <ul class="journal-notes">
+                        <li>若需由我方觀看完整影視作品，將依片源長度另行報價</li>
+                      </ul>
+                    </li>
+                    <li>
+                      <p class="journal-point-title">音檔（必備）</p>
+                      <ul class="journal-notes">
+                        <li>音樂使用授權及版權問題由委託方自行確認</li>
+                      </ul>
+                    </li>
                   </ul>
-                </li>
-                <li>
-                  <p class="qa-point-title">素材（選擇性提供）</p>
-                  <ul class="qa-notes">
-                    <li>提供的素材需自行確認使用權利</li>
+                </section>
+                <section class="journal-entry" data-title="插圖動態委託" hidden>
+                  <ul class="journal-points">
+                    <li>
+                      <p class="journal-point-title">圖檔（必備）</p>
+                      <ul class="journal-notes">
+                        <li>圖檔請優先提供已拆件檔案</li>
+                        <li>未拆件檔案僅提供「簡易」拆件，精細拆件請由委託方自行處理</li>
+                      </ul>
+                    </li>
                   </ul>
-                </li>
-                <li>
-                  <p class="qa-point-title">參考風格（選擇性提供）</p>
-                  <ul class="qa-notes">
-                    <li>做不了的部分會在這個階段提出</li>
+                </section>
+                <section class="journal-entry" data-title="修改規範" hidden>
+                  <ul class="journal-points">
+                    <li>
+                      <p class="journal-point-title">製作中的修正不計入修改次數</p>
+                      <ul class="journal-notes">
+                        <li>製作過程中會提供進度確認</li>
+                      </ul>
+                    </li>
+                    <li>
+                      <p class="journal-point-title">一圖流、歌詞排版</p>
+                      <ul class="journal-notes">
+                        <li>不含修改，若有修改需求將另行報價</li>
+                      </ul>
+                    </li>
+                    <li>
+                      <p class="journal-point-title">非一圖流 PV、影視剪輯、插圖動態</p>
+                      <ul class="journal-notes">
+                        <li>完稿後可修改三次，超過次數將酌收修改費</li>
+                        <li>同一輪提出的修改內容視為一次修改，請盡量集中提出</li>
+                      </ul>
+                    </li>
                   </ul>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div class="qa-item">
-          <button type="button" class="qa-question" aria-expanded="false">
-            <span class="qa-title">影視剪輯委託</span>
-            
-<span class="qa-arrow">
-  <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M20 25.6669L10 15.6669L11.9721 13.6948L20 21.7223L28.0279 13.6948L30 15.6669L20 25.6669Z" fill="currentColor"/>
-  </svg>
-</span>
-          </button>
-          <div class="qa-answer">
-            <div class="qa-answer-inner">
-              <ul class="qa-points">
-                <li>
-                  <p class="qa-point-title">片源檔案（必備，或確認我方已有該片源）</p>
-                  <ul class="qa-notes">
-                    <li>若需由我方觀看完整影視作品，將依片源長度另行報價</li>
+                </section>
+                <section class="journal-entry" data-title="使用規範" hidden>
+                  <ul class="journal-points">
+                    <li>
+                      <p class="journal-point-title">非商</p>
+                      <ul class="journal-notes">
+                        <li>可以上傳至個人帳號，但不得用於營利目的，若帳號/頻道本身具有商業營利性質，請於委託前告知</li>
+                        <li>若有營利行為（如yt特別感謝或插入廣告等），將依商用價格補足差額</li>
+                      </ul>
+                    </li>
+                    <li>
+                      <p class="journal-point-title">商用</p>
+                      <ul class="journal-notes">
+                        <li>非商定價乘2.5</li>
+                      </ul>
+                    </li>
+                    <li>
+                      <p class="journal-point-title">成品使用</p>
+                      <ul class="journal-notes">
+                        <li>不得將委託成品二次販售、轉售或作為商品的一部分販售</li>
+                        <li>不得將委託成品或製作素材用於 AI 訓練</li>
+                        <li>不得將委託成品或其素材拆分後作為素材包、素材資源等提供或販售</li>
+                      </ul>
+                    </li>
                   </ul>
-                </li>
-                <li>
-                  <p class="qa-point-title">音檔（必備）</p>
-                  <ul class="qa-notes">
-                    <li>音樂使用授權及版權問題由委託方自行確認</li>
+                </section>
+                <section class="journal-entry" data-title="退單規範" hidden>
+                  <ul class="journal-points">
+                    <li>可在製作期間（資料提供完整後的三週內）喊停但訂金（委託金額半款）不退。</li>
+                    <li>初版完成後取消委託，仍須支付剩餘尾款。</li>
                   </ul>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div class="qa-item">
-          <button type="button" class="qa-question" aria-expanded="false">
-            <span class="qa-title">插圖動態委託</span>
-            
-<span class="qa-arrow">
-  <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M20 25.6669L10 15.6669L11.9721 13.6948L20 21.7223L28.0279 13.6948L30 15.6669L20 25.6669Z" fill="currentColor"/>
-  </svg>
-</span>
-          </button>
-          <div class="qa-answer">
-            <div class="qa-answer-inner">
-              <ul class="qa-points">
-                <li>
-                  <p class="qa-point-title">圖檔（必備）</p>
-                  <ul class="qa-notes">
-                    <li>圖檔請優先提供已拆件檔案</li>
-                    <li>未拆件檔案僅提供「簡易」拆件，精細拆件請由委託方自行處理</li>
+                </section>
+                <section class="journal-entry" data-title="其他委託注意事項" hidden>
+                  <ul class="journal-points">
+                    <li>影片輸出規格默認為1080p，橫/直式比例依委託需求製作；如有更高輸出需求將酌量增加收費。</li>
+                    <li>成品預設提供 MP4 檔案，如需其他格式請於委託前提出。</li>
+                    <li>製作期至少預留三個周末，三個周末內需完成視為急件將另行報價。</li>
+                    <li>初版後可進行合理範圍內的修改；若涉及大幅修改或製作方向變更，將視情況另行報價。</li>
+                    <li>除非另有約定，不交付製作原始檔案。</li>
+                    <li>影片檔案僅於雲端保存一個月，逾期後連結將失效，請於期限內自行下載備份。</li>
                   </ul>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div class="qa-item">
-          <button type="button" class="qa-question" aria-expanded="false">
-            <span class="qa-title">修改規範</span>
-            
-<span class="qa-arrow">
-  <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M20 25.6669L10 15.6669L11.9721 13.6948L20 21.7223L28.0279 13.6948L30 15.6669L20 25.6669Z" fill="currentColor"/>
-  </svg>
-</span>
-          </button>
-          <div class="qa-answer">
-            <div class="qa-answer-inner">
-              <ul class="qa-points">
-                <li>
-                  <p class="qa-point-title">製作中的修正不計入修改次數</p>
-                  <ul class="qa-notes">
-                    <li>製作過程中會提供進度確認</li>
+                </section>
+                <section class="journal-entry" data-title="收款方式" hidden>
+                  <ul class="journal-points">
+                    <li>玉山銀行、國泰世華、郵局</li>
+                    <li>海外走paypal（會加收5%手續費）</li>
                   </ul>
-                </li>
-                <li>
-                  <p class="qa-point-title">一圖流、歌詞排版</p>
-                  <ul class="qa-notes">
-                    <li>不含修改，若有修改需求將另行報價</li>
-                  </ul>
-                </li>
-                <li>
-                  <p class="qa-point-title">非一圖流 PV、影視剪輯、插圖動態</p>
-                  <ul class="qa-notes">
-                    <li>完稿後可修改三次，超過次數將酌收修改費</li>
-                    <li>同一輪提出的修改內容視為一次修改，請盡量集中提出</li>
-                  </ul>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div class="qa-item">
-          <button type="button" class="qa-question" aria-expanded="false">
-            <span class="qa-title">使用規範</span>
-            
-<span class="qa-arrow">
-  <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M20 25.6669L10 15.6669L11.9721 13.6948L20 21.7223L28.0279 13.6948L30 15.6669L20 25.6669Z" fill="currentColor"/>
-  </svg>
-</span>
-          </button>
-          <div class="qa-answer">
-            <div class="qa-answer-inner">
-              <ul class="qa-points">
-                <li>
-                  <p class="qa-point-title">非商</p>
-                  <ul class="qa-notes">
-                    <li>可以上傳至個人帳號，但不得用於營利目的，若帳號/頻道本身具有商業營利性質，請於委託前告知</li>
-                    <li>若有營利行為（如yt特別感謝或插入廣告等），將依商用價格補足差額</li>
-                  </ul>
-                </li>
-                <li>
-                  <p class="qa-point-title">商用</p>
-                  <ul class="qa-notes">
-                    <li>非商定價乘2.5</li>
-                  </ul>
-                </li>
-                <li>
-                  <p class="qa-point-title">成品使用</p>
-                  <ul class="qa-notes">
-                    <li>不得將委託成品二次販售、轉售或作為商品的一部分販售</li>
-                    <li>不得將委託成品或製作素材用於 AI 訓練</li>
-                    <li>不得將委託成品或其素材拆分後作為素材包、素材資源等提供或販售</li>
-                  </ul>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div class="qa-item">
-          <button type="button" class="qa-question" aria-expanded="false">
-            <span class="qa-title">退單規範</span>
-            
-<span class="qa-arrow">
-  <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M20 25.6669L10 15.6669L11.9721 13.6948L20 21.7223L28.0279 13.6948L30 15.6669L20 25.6669Z" fill="currentColor"/>
-  </svg>
-</span>
-          </button>
-          <div class="qa-answer">
-            <div class="qa-answer-inner">
-              <ul class="qa-points">
-                <li>可在製作期間（資料提供完整後的三週內）喊停但訂金（委託金額半款）不退。</li>
-                <li>初版完成後取消委託，仍須支付剩餘尾款。</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div class="qa-item">
-          <button type="button" class="qa-question" aria-expanded="false">
-            <span class="qa-title">其他委託注意事項</span>
-            
-<span class="qa-arrow">
-  <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M20 25.6669L10 15.6669L11.9721 13.6948L20 21.7223L28.0279 13.6948L30 15.6669L20 25.6669Z" fill="currentColor"/>
-  </svg>
-</span>
-          </button>
-          <div class="qa-answer">
-            <div class="qa-answer-inner">
-              <ul class="qa-points">
-                <li>影片輸出規格默認為1080p，橫/直式比例依委託需求製作；如有更高輸出需求將酌量增加收費。</li>
-                <li>成品預設提供 MP4 檔案，如需其他格式請於委託前提出。</li>
-                <li>製作期至少預留三個周末，三個周末內需完成視為急件將另行報價。</li>
-                <li>初版後可進行合理範圍內的修改；若涉及大幅修改或製作方向變更，將視情況另行報價。</li>
-                <li>除非另有約定，不交付製作原始檔案。</li>
-                <li>影片檔案僅於雲端保存一個月，逾期後連結將失效，請於期限內自行下載備份。</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div class="qa-item">
-          <button type="button" class="qa-question" aria-expanded="false">
-            <span class="qa-title">收款方式</span>
-            
-<span class="qa-arrow">
-  <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M20 25.6669L10 15.6669L11.9721 13.6948L20 21.7223L28.0279 13.6948L30 15.6669L20 25.6669Z" fill="currentColor"/>
-  </svg>
-</span>
-          </button>
-          <div class="qa-answer">
-            <div class="qa-answer-inner">
-              <ul class="qa-points">
-                <li>玉山銀行、國泰世華、郵局</li>
-                <li>海外走paypal（會加收5%手續費）</li>
-              </ul>
+                </section>
+              </div>
+              <!-- 頁尾：翻頁 -->
+              <div class="journal-foot">
+                <button type="button" class="journal-flip" data-journal-prev>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+                  <span class="journal-flip-label"></span>
+                </button>
+                <button type="button" class="journal-flip journal-flip--next" data-journal-next>
+                  <span class="journal-flip-label"></span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                </button>
+              </div>
             </div>
           </div>
         </div>
